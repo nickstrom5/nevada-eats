@@ -1,0 +1,48 @@
+{
+ "schema": 2,
+ "version": "2026-10-28.1",
+ "records_through": "2026-10-28",
+ "min_app_build": 1,
+ "files": {
+  "detail-carson-city-carson-valley": {
+   "path": "detail-carson-city-carson-valley-b59ca2c88052.json",
+   "sha256": "b59ca2c88052f200c7f4f52c00bc568513366c5af4b46c5ff335d95cf344c80f",
+   "bytes": 23009
+  },
+  "detail-central-nevada": {
+   "path": "detail-central-nevada-af1e3476ca07.json",
+   "sha256": "af1e3476ca07c9939f74224ee7a7e2f96cdf8025066e2fe2be2324e27200ae10",
+   "bytes": 6305
+  },
+  "detail-elko-northeastern-nevada": {
+   "path": "detail-elko-northeastern-nevada-d3f100619755.json",
+   "sha256": "d3f1006197553233bddfdacb716916342a3b6a4e8edaad31b7bb2cadb4543103",
+   "bytes": 13257
+  },
+  "detail-las-vegas-southern-nevada": {
+   "path": "detail-las-vegas-southern-nevada-cac72662a2af.json",
+   "sha256": "cac72662a2af9dea0e93e85aa38af7516441174338071d5ef862045867e09867",
+   "bytes": 2732039
+  },
+  "detail-reno-sparks-lake-tahoe": {
+   "path": "detail-reno-sparks-lake-tahoe-722bceb309fa.json",
+   "sha256": "722bceb309fa01ed54c41bf2f9dfc19d08ce849d4a8250f96b81fa94f9d6f596",
+   "bytes": 163318
+  },
+  "places": {
+   "path": "places-4c9a8fab5e40.json",
+   "sha256": "4c9a8fab5e4080e570f21abb061cd4197470ba451a8839e8e0899d123d5228ef",
+   "bytes": 2022930
+  },
+  "state": {
+   "path": "state-cf6ea3d01f9c.json",
+   "sha256": "cf6ea3d01f9c24dc581d2ff4271df2433390d15e69f6458b20fc9ccdbf95a2df",
+   "bytes": 7970
+  }
+ },
+ "counts": {
+  "places": 10873,
+  "restaurants": 9573,
+  "bytes": 4968828
+ }
+}
