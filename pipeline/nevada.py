@@ -30,6 +30,9 @@ BASE = {1: 600_000, 2: 1_000_000, 3: 2_200_000, 4: 3_500_000}   # typical yearly
 B_FIT = 0.764   # review-volume exponent fit on Chicago's published sales (chi-eats meta.model.b)
 import datetime
 TODAY = datetime.date.today().isoformat()
+# the data's date: a rebuild from unrefetched sources keeps the published one and goes out as a correction (NV_GENERATED=2026-10-28),
+# as in ca-eats
+GENERATED = os.environ.get("NV_GENERATED") or TODAY
 TAX_CUISINE = {
     "pizza_restaurant": "Pizza", "mexican_restaurant": "Mexican", "taco_restaurant": "Mexican", "texmex_restaurant": "Mexican",
     "sandwich_shop": "Sandwiches & Deli", "delicatessen": "Sandwiches & Deli", "bakery": "Bakery & Sweets", "donut_shop": "Bakery & Sweets",
@@ -1644,7 +1647,9 @@ adult = o.name_out.str.contains(r"gentlem[ae]n['’]?s[ _]?club|exotic dancer|st
                                 r"\badult (?:video|novelt)", case=False, regex=True) \
     | webs.str.contains(r"centerfolds|gentlemensclub|stripclub|babydolls|diamondcabaret|"
                         # Las Vegas clubs' own sites, and the MGM page of its closed Crazy Horse revue (2026-10-28 QA NV-1)
-                        r"treasureslasvegas|crazyhorse3|crazy-horse-show|spearmintrhino|sapphirelasvegas|peppermint-?hippo|hustlerclub", case=False, regex=True)
+                        r"treasureslasvegas|crazyhorse3|crazy-horse-show|spearmintrhino|sapphirelasvegas|peppermint-?hippo|hustlerclub|"
+                        # a brothel's own site (World Famous Mustang Ranch, mustangranchbrothel.com, listed as a bar; 2026-12-16 QA)
+                        r"brothel", case=False, regex=True)
 # most clubs hold a plain Tavern license under a plain trade name ("PT's After Dark", "Glendale Restaurants"), so names alone miss them:
 # every place at a checked club address goes (data/research/adult_venues.json), and so does a place near an Overture adult venue
 # that shares its name
@@ -1783,7 +1788,7 @@ COUNTIES = sorted(o.county.dropna().unique().tolist())
 JUR = {"snhd": 1, "ccl": 2, "lvl": 3, "hen": 4, "rno": 5}
 o["jur_n"] = [JUR.get(F.jur.iat[int(j)], 0) if j == j else 0 for j in o.off]
 SRCS = ["official", "meta", "AllThePlaces", "DAC", "research", "BrightQuery", "Foursquare", "Microsoft"]
-meta_common = {"generated": TODAY, "overture_release": "2026-10-21.0", "inspections_through": INS_THROUGH,
+meta_common = {"generated": GENERATED, "overture_release": "2026-10-21.0", "inspections_through": INS_THROUGH,
                "permits_updated": PERMITS_UPDATED, "permits_url": official.SNHD_DATA, "inspections_url": official.SNHD_SEARCH,
                "licenses": {k: {"rows": v["rows"], "fetched": v["fetched"], "url": v["url"]} for k, v in official.LIC_META.items()},
                "counties": COUNTIES, "tags": TAGS, "srcs": SRCS, "results": RES, "ins_jur": INSJ}

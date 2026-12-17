@@ -1,8 +1,8 @@
 {
  "generated": "2026-11-19",
  "domain": "https://nickstrom5.github.io/nevada-eats",
- "restaurants": 9573,
- "places_incl_hidden": 10873,
+ "restaurants": 9572,
+ "places_incl_hidden": 10872,
  "towns": 79,
  "counties": 17,
  "on_an_official_list": 7347,
@@ -73,8 +73,8 @@
  "noindex_pages": [],
  "web_app_data_bytes": {
   "data/core.json": {
-   "raw": 837709,
-   "gzip": 163082
+   "raw": 837598,
+   "gzip": 163051
   },
   "data/detail-carson-city.json": {
    "raw": 8346,
@@ -82,19 +82,19 @@
   },
   "data/detail-churchill-county.json": {
    "raw": 2264,
-   "gzip": 725
+   "gzip": 724
   },
   "data/detail-clark-county.json": {
    "raw": 3556486,
-   "gzip": 474472
+   "gzip": 474471
   },
   "data/detail-douglas-county.json": {
    "raw": 6569,
-   "gzip": 1976
+   "gzip": 1975
   },
   "data/detail-elko-county.json": {
    "raw": 7332,
-   "gzip": 2142
+   "gzip": 2139
   },
   "data/detail-esmeralda-county.json": {
    "raw": 79,
@@ -106,11 +106,11 @@
   },
   "data/detail-humboldt-county.json": {
    "raw": 2494,
-   "gzip": 846
+   "gzip": 848
   },
   "data/detail-lander-county.json": {
    "raw": 625,
-   "gzip": 297
+   "gzip": 298
   },
   "data/detail-lincoln-county.json": {
    "raw": 195,
@@ -126,27 +126,27 @@
   },
   "data/detail-nye-county.json": {
    "raw": 4601,
-   "gzip": 1454
+   "gzip": 1453
   },
   "data/detail-pershing-county.json": {
    "raw": 464,
    "gzip": 236
   },
   "data/detail-storey-county.json": {
-   "raw": 1011,
-   "gzip": 389
+   "raw": 939,
+   "gzip": 368
   },
   "data/detail-washoe-county.json": {
    "raw": 137039,
-   "gzip": 22806
+   "gzip": 22790
   },
   "data/detail-white-pine-county.json": {
    "raw": 1183,
-   "gzip": 452
+   "gzip": 451
   },
   "data/ids.json": {
-   "raw": 124477,
-   "gzip": 72411
+   "raw": 124464,
+   "gzip": 72402
   },
   "data/nv_shapes.json": {
    "raw": 15996,
