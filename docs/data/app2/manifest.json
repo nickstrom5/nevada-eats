@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "version": "2026-10-28.2",
+ "version": "2026-10-28.3",
  "records_through": "2026-10-28",
  "min_app_build": 1,
  "files": {
@@ -20,9 +20,9 @@
    "bytes": 13257
   },
   "detail-las-vegas-southern-nevada": {
-   "path": "detail-las-vegas-southern-nevada-cac72662a2af.json",
-   "sha256": "cac72662a2af9dea0e93e85aa38af7516441174338071d5ef862045867e09867",
-   "bytes": 2732039
+   "path": "detail-las-vegas-southern-nevada-f59dec06a78e.json",
+   "sha256": "f59dec06a78e8dcc49d2d873c7a6cb85bce92c4a19c436d562d472b10024f666",
+   "bytes": 2732040
   },
   "detail-reno-sparks-lake-tahoe": {
    "path": "detail-reno-sparks-lake-tahoe-898384e87937.json",
@@ -30,31 +30,31 @@
    "bytes": 163238
   },
   "places": {
-   "path": "places-8ae6f31c47c6.json",
-   "sha256": "8ae6f31c47c655377d99b6998ceb81dd852dec9d5842b441a964a1b17823ae67",
-   "bytes": 2022745
+   "path": "places-4773532d26b5.json",
+   "sha256": "4773532d26b52dbd88c70ab5a8805dc5bde69306c971549d2bb5a7d6a9e260d4",
+   "bytes": 2022746
   },
   "state": {
-   "path": "state-2f1dc36ce650.json",
-   "sha256": "2f1dc36ce650fbe61cd78cdd570f7d53724d237c62f571dbe233bb1e77c0f927",
-   "bytes": 8031
+   "path": "state-79217fe84ce6.json",
+   "sha256": "79217fe84ce6284c4e7d7ce2a169124c87a703d0be2334edc90a7cb31e0b20e3",
+   "bytes": 8040
   }
  },
  "counts": {
   "places": 10872,
   "restaurants": 9572,
-  "bytes": 4968624
+  "bytes": 4968635
  },
  "previous": {
-  "version": "2026-10-28.1",
+  "version": "2026-10-28.2",
   "files": {
    "detail-carson-city-carson-valley": "detail-carson-city-carson-valley-b59ca2c88052.json",
    "detail-central-nevada": "detail-central-nevada-af1e3476ca07.json",
    "detail-elko-northeastern-nevada": "detail-elko-northeastern-nevada-d3f100619755.json",
    "detail-las-vegas-southern-nevada": "detail-las-vegas-southern-nevada-cac72662a2af.json",
-   "detail-reno-sparks-lake-tahoe": "detail-reno-sparks-lake-tahoe-722bceb309fa.json",
-   "places": "places-4c9a8fab5e40.json",
-   "state": "state-cf6ea3d01f9c.json"
+   "detail-reno-sparks-lake-tahoe": "detail-reno-sparks-lake-tahoe-898384e87937.json",
+   "places": "places-8ae6f31c47c6.json",
+   "state": "state-2f1dc36ce650.json"
   }
  }
 }

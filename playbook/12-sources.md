@@ -42,7 +42,9 @@ Inspections are shown within SNHD's jurisdiction only and never blended into a s
   2017; not used). Grades A 117,068, B 9,201, C 1,288, X 712. Types: routine 916, re-inspection 914, pre-opening 935, survey 919.
   **Records through 2026-10-20** (a week before the file). The grade shown is the card SNHD issued (some B cards carry single-digit
   demerits); never derived. A place shows its outlet's front permit's latest graded inspection (dining room before buffet, barbecue,
-  snack bar, then bar), the outlet's other public permits with their own cards, and the cited items (`restaurant_violations.csv`; 94% of
+  snack bar, then bar), unless another of its public permits got a worse card (B or C) at a later visit, which is then the one shown
+  (an X on another permit closes that kitchen or bar, not the place: it stays listed); the outlet's other public permits with their
+  own cards, and the cited items (`restaurant_violations.csv`; 94% of
   cited ids resolve; the 2020s items are written as the standard checked, e.g. "Adequate handwashing sinks stocked and accessible").
 - A closure (X) with no later inspection for 30+ days is taken as closed and the place removed (2 in the first build: Vive Cancun
   Hamburgers, X 2025-04-22; The Chicken Shack, Boulder City, X 2026-06-26).

@@ -9,8 +9,8 @@
  "hand_checked_on_a_guide": 21,
  "snhd_graded": 6069,
  "snhd_grades": {
-  "A": 6032,
-  "B": 28,
+  "A": 6031,
+  "B": 29,
   "C": 9
  },
  "guide_basque": 4,
@@ -73,8 +73,8 @@
  "noindex_pages": [],
  "web_app_data_bytes": {
   "data/core.json": {
-   "raw": 837598,
-   "gzip": 163051
+   "raw": 837599,
+   "gzip": 163053
   },
   "data/detail-carson-city.json": {
    "raw": 8346,
@@ -82,11 +82,11 @@
   },
   "data/detail-churchill-county.json": {
    "raw": 2264,
-   "gzip": 724
+   "gzip": 725
   },
   "data/detail-clark-county.json": {
-   "raw": 3556486,
-   "gzip": 474471
+   "raw": 3557226,
+   "gzip": 474493
   },
   "data/detail-douglas-county.json": {
    "raw": 6569,
@@ -94,7 +94,7 @@
   },
   "data/detail-elko-county.json": {
    "raw": 7332,
-   "gzip": 2139
+   "gzip": 2138
   },
   "data/detail-esmeralda-county.json": {
    "raw": 79,
@@ -106,7 +106,7 @@
   },
   "data/detail-humboldt-county.json": {
    "raw": 2494,
-   "gzip": 848
+   "gzip": 849
   },
   "data/detail-lander-county.json": {
    "raw": 625,
@@ -114,7 +114,7 @@
   },
   "data/detail-lincoln-county.json": {
    "raw": 195,
-   "gzip": 104
+   "gzip": 105
   },
   "data/detail-lyon-county.json": {
    "raw": 4659,
@@ -134,15 +134,15 @@
   },
   "data/detail-storey-county.json": {
    "raw": 939,
-   "gzip": 368
+   "gzip": 369
   },
   "data/detail-washoe-county.json": {
    "raw": 137039,
-   "gzip": 22790
+   "gzip": 22789
   },
   "data/detail-white-pine-county.json": {
    "raw": 1183,
-   "gzip": 451
+   "gzip": 452
   },
   "data/ids.json": {
    "raw": 124464,

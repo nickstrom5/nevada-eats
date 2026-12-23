@@ -1376,7 +1376,9 @@ print("tags:", {t_: int(o["t_" + t_].sum()) for t_ in ("basque", "classic", "buf
 # or C; X when the district closed the place) and its demerits. The grade shown is SNHD's own, never derived from demerits (some B cards
 # carry single-digit demerits). A place shows the latest graded inspection of its outlet's front permit (the dining room's restaurant,
 # buffet or barbecue permit, else its snack bar's, else its bar's), with the date, demerits and the items cited; the outlet's other
-# public permits (a bar inside a restaurant) are listed with their own latest cards. Records through: a week before the file we read
+# public permits (a bar inside a restaurant) are listed with their own latest cards. But a place never shows only its better, older
+# card: another permit graded worse at a later visit is the one shown, and the front one joins the others (2026-12-22 QA: "Chu on This &
+# Sleepyhead Donut" showed one shop's A of 2025-09-24 over the other's B of 2025-10-29). Records through: a week before the file we read
 # (it is rebuilt nightly). Washoe, Carson City and the rural counties publish no bulk results.
 import datetime as _dt
 _cut = (_dt.date.fromisoformat(official.LIST_DATE or TODAY) - _dt.timedelta(days=7)).isoformat()
@@ -1390,6 +1392,20 @@ cols_i = ["in_res", "in_pts", "in_date", "in_type", "in_n", "in_rr", "in_cl", "i
 FRONT_ORDER = {"Restaurant": 0, "Buffet": 1, "Barbecue": 2, "Snack bar": 3, "Bar": 4, "Beer bar": 5}
 
 
+def _shown_first(perms):
+    """The outlet's graded permits, front permit first, with the one whose card the place shows moved to the head: the front one, or the
+    latest of those graded worse (B or C) at a later visit than the front one's last. An X on another permit closes that kitchen or bar,
+    not the place (and the closure rule below would drop an open restaurant for it), so it stays among the other permits."""
+    last = {p_[0]: VI_BY[p_[0]].iloc[-1] for p_ in perms}
+    front = last[perms[0][0]]
+    worse = [p_ for p_ in perms[1:] if last[p_[0]].grade != "X" and last[p_[0]].d > front.d
+             and RES.index(last[p_[0]].grade) > RES.index(front.grade)]
+    if not worse:
+        return perms
+    top = max(worse, key=lambda p_: (last[p_[0]].d, RES.index(last[p_[0]].grade)))
+    return [top] + [p_ for p_ in perms if p_ is not top]
+
+
 def _items(v):
     out = []
     for x in str(v or "").split(","):
@@ -1400,14 +1416,17 @@ def _items(v):
     return sorted(out, key=lambda t: -(t[1] or 0))
 
 
-recs = []
+recs, worse_later = [], []
 for off_ in o.off:
     rec = None
     if off_ == off_ and F.jur.iat[int(off_)] == "snhd":
         perms = [p_ for p_ in (F.permits.iat[int(off_)] or []) if p_[2] == "food" and p_[0] in VI_BY and len(VI_BY[p_[0]])]
         perms.sort(key=lambda p_: (p_[0] != F.front.iat[int(off_)], FRONT_ORDER.get(p_[1], 9)))
         if perms:
+            perms = _shown_first(perms)
             pm, label = perms[0][0], perms[0][1]
+            if pm != F.front.iat[int(off_)] and F.front.iat[int(off_)] in {p_[0] for p_ in perms}:
+                worse_later.append(F.name.iat[int(off_)])
             g = VI_BY[pm]
             last = g.iloc[-1]
             hist = [[r_.d, r_.grade, None if r_.dem != r_.dem else int(r_.dem), r_.typ] for r_ in g.itertuples()][::-1]
@@ -1419,6 +1438,8 @@ for off_ in o.off:
                    int(g.grade.isin(["B", "C"]).sum()), int((g.grade == "X").sum()), hist, _items(last.violations)[:40], "snhd", pm, others[:8]]
     recs.append(rec or [None] * len(cols_i))
 o[cols_i] = pd.DataFrame(recs, index=o.index, columns=cols_i)
+QA_DEBUG["worse_later"] = worse_later
+print("shown on another permit's later, worse card:", len(worse_later), worse_later)
 print("places with SNHD grades:", int(o.in_res.notna().sum()), "| latest grade:", o.in_res.value_counts().to_dict(), "| records through", INS_THROUGH)
 # a closure (X) with no inspection since: SNHD re-inspects before a closed place reopens, so a place whose latest record is still the
 # closure a month later is taken as closed (Vive Cancun's X of 2025-04-22 is its permit's last record), never shown as open

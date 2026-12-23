@@ -647,6 +647,10 @@ def static_checks():
                 h_ = (d.get("in") or {}).get("h") or []
                 if rows[i].get("ib") is not None and (not h_ or h_[0][1] != rows[i]["ib"] or h_[0][2] != rows[i].get("isc")):
                     problems.append(f"data: {rows[i]['n']!r}: its latest visit in the details {h_[:1]} isn't the card core.json shows")
+                # never only the better, older card: no other permit of the place has a worse one (B or C) from a later visit
+                for o_ in (d.get("in") or {}).get("o") or []:
+                    if h_ and o_[3] > h_[0][0] and h_[0][1] < o_[2] < GRADES.index("X"):
+                        problems.append(f"data: {rows[i]['n']!r} shows {GRADES[h_[0][1]]} of {h_[0][0]} over its permit {o_[1]}'s later {GRADES[o_[2]]} of {o_[3]}")
                 w = d.get("w")
                 if w and not re.match(r"https?://", w):
                     problems.append(f"data: website {w!r} for {rows[i]['n']!r} isn't http(s)")
